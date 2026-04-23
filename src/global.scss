@@ -35,3 +35,188 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.nav-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aaa;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-item ion-icon {
+  font-size: 18px;
+}
+
+
+.nav-item.active {
+  color: white;
+  font-weight: 600;
+}
+
+
+.game-card-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.game-card-footer {
+  margin-top: auto;
+}
+
+.game-card {
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+  width: 100%;
+}
+
+
+.game-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+
+ion-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.rating {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+   color: #ffd700;
+  font-weight: 500;
+}
+
+
+ion-card-content h2 {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+ion-card-content p {
+  color: #666;
+  font-size: 14px;
+}
+
+.date-row {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.date-row ion-chip {
+  background: rgba(0, 80, 240, 0.25);
+  color: #ffffff;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #e6edf3;
+   min-height: 48px; 
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+ion-searchbar {
+  --background: #161b22;
+
+  --color: #ffffff;              
+  --placeholder-color: #8b949e; 
+  --icon-color: #4da3ff;
+
+  --input-color: #ffffff;       
+}
+
+ion-searchbar input {
+  color: white !important;
+}
+
+ion-card {
+  background: #161b22;
+  border-radius: 16px;
+  color: white;
+
+  box-shadow: 0 4px 20px rgba(0, 80, 240, 0.15);
+  transition: all 0.25s ease;
+}
+
+ion-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(0, 80, 240, 0.35);
+}
+
+ion-chip {
+  background: rgba(0, 80, 240, 0.15);
+  color: #4da3ff;
+  border: 1px solid rgba(0, 80, 240, 0.3);
+}
+
+ion-card:hover h2 {
+  color: #4da3ff;
+}
+
+body {
+  background: linear-gradient(180deg, #0d1117, #111827);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+
+  align-items: stretch;
+}
+
+.grid > * {
+  display: flex;
+}
+
+ion-row {
+  align-items: stretch; 
+}
+
+ion-col {
+  display: flex;
+}
+
+.game-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;  
+  object-fit: cover;      
+  border-radius: 8px 8px 0 0;
+}

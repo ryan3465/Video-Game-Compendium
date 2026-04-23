@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Favourites</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div *ngIf="favourites.length === 0" class="empty">
+    <p>No favourites yet</p>
+  </div>
+
+  <ion-grid>
+  <ion-row>
+    <ion-col size="6" *ngFor="let game of favourites">
+   <ion-card class="game-card" [routerLink]="['/game-details', game.id]">
+
+  <div class="image-container">
+    <img [src]="game.background_image" />
+
+    <div class="overlay">
+      <h3>{{ game.name }}</h3>
+    </div>
+  </div>
+
+  <ion-button 
+  fill="clear" 
+  color="danger" 
+  (click)="onRemoveClick($event, game.id)">
+  ❌
+</ion-button>
+
+</ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="bottom-nav">
+
+    <div class="nav-center">
+      <div class="nav-item" routerLink="/home" routerLinkActive="active">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Home</span>
+      </div>
+
+      <div class="nav-item" routerLink="/favourites" routerLinkActive="active">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Favourites</span>
+      </div>
+    </div>
+
+  </ion-toolbar>
+</ion-footer>

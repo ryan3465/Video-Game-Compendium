@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ game?.name }} Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div *ngIf="isLoading">Loading...</div>
+
+  <div *ngIf="!isLoading && game">
+
+    <div class="action-buttons">
+  <ion-button (click)="GotoScreenshots()">
+    Screenshots
+  </ion-button>
+
+  <ion-button (click)="addToFavourites()">
+    Add to Favourites
+  </ion-button>
+</div>
+   
+    <h2>{{ game.name }}</h2>
+    <img *ngIf="game.background_image" [src]="game.background_image" />
+   <div class="date-row">
+            <ion-chip color="primary">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <ion-label>{{ game.released | date:'mediumDate' }}</ion-label>
+            </ion-chip>
+          </div>
+          <div class="genres">
+            <ion-chip *ngFor="let genre of game.genres || []">
+              <ion-label>{{ genre.name || genre }}</ion-label>
+            </ion-chip>
+          </div>
+
+           <div class="genres">
+            <ion-chip *ngFor="let platform of game.platforms || []">
+              <ion-label>{{ platform.platform.name}}</ion-label>
+            </ion-chip>
+          </div>
+
+          <ion-chip *ngIf="game.esrb_rating" color="danger">
+            <ion-label>{{ game.esrb_rating.name }}</ion-label>
+          </ion-chip>
+          <h1></h1>
+          <p class="rating">
+            Metacritic ⭐ {{ game.metacritic }}
+          </p>
+
+       </div>
+       </ion-content>
+
+<ion-footer>
+  <ion-toolbar class="bottom-nav">
+
+    <div class="nav-center">
+      <div class="nav-item" routerLink="/home" routerLinkActive="active">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Home</span>
+      </div>
+
+      <div class="nav-item" routerLink="/favourites" routerLinkActive="active">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Favourites</span>
+      </div>
+    </div>
+
+  </ion-toolbar>
+</ion-footer>
+
+
+
